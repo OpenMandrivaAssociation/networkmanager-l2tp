@@ -7,8 +7,8 @@
 
 Summary:	NetworkManager VPN plugin for L2TP and L2TP/IPsec
 Name:		networkmanager-l2tp
-Version:	1.20.20
-Release:	2
+Version:	1.52.4
+Release:	1
 License:	GPLv2+
 Group:		System Environment/Base
 Url:		https://github.com/nm-l2tp/NetworkManager-l2tp
@@ -67,7 +67,7 @@ IPsec VPN support with 	the NetworkManager and the GNOME desktop.
 #---------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n NetworkManager-l2tp-%{version}
+%autosetup -p1 -n NetworkManager-l2tp-1.52.4
 
 %build
 autoreconf -fiv
