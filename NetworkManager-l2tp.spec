@@ -14,6 +14,8 @@ Group:		System Environment/Base
 Url:		https://github.com/nm-l2tp/NetworkManager-l2tp
 Source0:	https://github.com/nm-l2tp/NetworkManager-l2tp/releases/download/%{version}/NetworkManager-l2tp-%{version}.tar.xz
 Patch0:		networkmanager-l2tp-1.52.4-format-security.patch
+# gcc-ar crashes on clang LTO bitcode. Use the ar/ranlib wrappers.
+Patch1:		networkmanager-l2tp-1.52.4-clang-lto-ar.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake
