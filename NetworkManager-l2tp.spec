@@ -13,6 +13,7 @@ License:	GPLv2+
 Group:		System Environment/Base
 Url:		https://github.com/nm-l2tp/NetworkManager-l2tp
 Source0:	https://github.com/nm-l2tp/NetworkManager-l2tp/releases/download/%{version}/NetworkManager-l2tp-%{version}.tar.xz
+Patch0:		networkmanager-l2tp-1.52.4-format-security.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake

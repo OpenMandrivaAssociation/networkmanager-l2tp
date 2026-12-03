@@ -1,0 +1,27 @@
+--- a/src/nm-l2tp-service.c
++++ b/src/nm-l2tp-service.c
+@@ -1081,7 +1081,7 @@
+                     || tls_ca_fileformat == NM_L2TP_CRYPTO_FILE_FORMAT_X509_PEM) {
+                     write_config_option(fd, "ca %s-ca\n", priv->uuid);
+                     write_config_option(fd, "  cacert=\"%s\"\n", tls_ca_filename);
+-                    write_config_option(fd, "  auto=add\n\n", tls_ca_filename);
++                    write_config_option(fd, "  auto=add\n\n");
+                 }
+             }
+         }
+@@ -1598,13 +1598,13 @@
+         for (int i = 0; ppp_auth_options[i].name; i++) {
+             value = nm_setting_vpn_get_data_item(s_vpn, ppp_auth_options[i].name);
+             if (nm_streq0(value, "yes"))
+-                write_config_option(fd, ppp_auth_options[i].write_to_config);
++                write_config_option(fd, "%s", ppp_auth_options[i].write_to_config);
+         }
+     }
+     for (int i = 0; ppp_options[i].name; i++) {
+         value = nm_setting_vpn_get_data_item(s_vpn, ppp_options[i].name);
+         if (nm_streq0(value, "yes"))
+-            write_config_option(fd, ppp_options[i].write_to_config);
++            write_config_option(fd, "%s", ppp_options[i].write_to_config);
+     }
+ 
+     value = nm_setting_vpn_get_data_item(s_vpn, NM_L2TP_KEY_LCP_ECHO_FAILURE);
